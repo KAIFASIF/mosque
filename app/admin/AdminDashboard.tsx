@@ -4,7 +4,7 @@
 import { useCallback, useState } from "react";
 import { signOut } from "firebase/auth";
 import Link from "next/link";
-import { auth } from "../lib/firebase";
+import { getFirebaseAuth } from "../lib/firebase";
 import PrayerTimings from "../components/PrayerTimings";
 
 export default function AdminDashboard() {
@@ -52,7 +52,7 @@ export default function AdminDashboard() {
         throw new Error("Unable to logout.");
       }
 
-      await signOut(auth);
+      await signOut(getFirebaseAuth());
       window.location.replace("/admin/login");
     } catch {
       setLoggingOut(false);

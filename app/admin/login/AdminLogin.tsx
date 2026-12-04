@@ -6,7 +6,7 @@ import {
   signInWithEmailAndPassword,
   signOut,
 } from "firebase/auth";
-import { auth } from "../../lib/firebase"
+import { getFirebaseAuth } from "../../lib/firebase";
 
 export default function AdminLogin() {
   const router = useRouter();
@@ -24,7 +24,7 @@ export default function AdminLogin() {
 
     try {
       const credential = await signInWithEmailAndPassword(
-        auth,
+        getFirebaseAuth(),
         email,
         password
       );
@@ -42,11 +42,11 @@ export default function AdminLogin() {
       const result = await response.json();
 
       if (!response.ok) {
-        await signOut(auth);
+        await signOut(  getFirebaseAuth());
         throw new Error(result.error || "Login failed.");
       }
 
-      await signOut(auth);
+      await signOut(  getFirebaseAuth());
 
       router.replace("/admin");
       router.refresh();

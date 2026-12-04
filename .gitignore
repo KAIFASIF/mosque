@@ -10,6 +10,9 @@
 !.yarn/releases
 !.yarn/versions
 
+# Generated Serwist service worker
+public/sw*
+
 # testing
 /coverage
 

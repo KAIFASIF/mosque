@@ -79,21 +79,7 @@ export default function Home() {
         <PrayerTimings />
       </Container>
 
-      {/* FOOTER */}
-      <Container maxWidth="lg">
-        <Typography
-          component="div"
-          variant="caption"
-          sx={{
-            display: "block",
-            textAlign: "center",
-            color: "text.secondary",
-            mt: 4,
-          }}
-        >
-          اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ
-        </Typography>
-      </Container>
+    
     </Box>
   );
 }

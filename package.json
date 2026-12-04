@@ -2,6 +2,13 @@
   "name": "mosque",
   "version": "0.1.0",
   "private": true,
+  
+  "overrides": {
+    "jwks-rsa": {
+      "jose": "4.15.9"
+    }
+  },
+
   "scripts": {
     "dev": "concurrently -k -p none \"serwist build --watch\" \"next dev\"",
     "build": "next build && serwist build",

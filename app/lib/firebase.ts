@@ -1,9 +1,5 @@
-
 import { getApp, getApps, initializeApp } from "firebase/app";
-import {
-  getAuth,
-  type Auth,
-} from "firebase/auth";
+import { getAuth, type Auth } from "firebase/auth";
 import { getDatabase } from "firebase/database";
 
 const firebaseConfig = {
@@ -16,15 +12,14 @@ const firebaseConfig = {
   databaseURL: process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL,
 };
 
-const app = getApps().length
-  ? getApp()
-  : initializeApp(firebaseConfig);
+const app =
+  getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
 
 let authInstance: Auth | null = null;
 
 export function getFirebaseAuth(): Auth {
   if (typeof window === "undefined") {
-    throw new Error("Firebase Auth can only be initialized in the browser.");
+    throw new Error("Firebase Auth can only run in the browser.");
   }
 
   if (!authInstance) {

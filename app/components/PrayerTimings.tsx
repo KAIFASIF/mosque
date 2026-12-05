@@ -8,6 +8,7 @@ import { Chip } from "@mui/material";
 
 type Prayer = {
   name: string;
+  urduName: string;
   azaan: string;
   jamaat: string;
 };
@@ -29,14 +30,16 @@ type Toast = {
   type: "success" | "error";
 };
 
+
+
 const initialPrayers: Prayer[] = [
-  { name: "Tahajjud", azaan: "04:00 AM", jamaat: "05:00 AM" },
-  { name: "Fajr", azaan: "05:30 AM", jamaat: "06:00 AM" },
-  { name: "Dhuhr", azaan: "12:25 PM", jamaat: "12:45 PM" },
-  { name: "Asr", azaan: "03:45 PM", jamaat: "04:00 PM" },
-  { name: "Maghrib", azaan: "06:05 PM", jamaat: "06:10 PM" },
-  { name: "Isha", azaan: "07:25 PM", jamaat: "07:45 PM" },
-  { name: "Jummah", azaan: "12:30 PM", jamaat: "01:30 PM" },
+  { name: "Tahajjud", urduName: "تہجد", azaan: "04:00 AM", jamaat: "05:00 AM" },
+  { name: "Fajr", urduName: "فجر", azaan: "05:30 AM", jamaat: "06:00 AM" },
+  { name: "Dhuhr", urduName: "ظہر", azaan: "01:15 PM", jamaat: "01:30 PM" },
+  { name: "Asr", urduName: "عصر", azaan: "04:15 PM", jamaat: "04:30 PM" },
+  { name: "Maghrib", urduName: "مغرب", azaan: "05:50 PM", jamaat: "05:52 PM" },
+  { name: "Isha", urduName: "عشاء", azaan: "07:15 PM", jamaat: "07:30 PM" },
+  { name: "Jummah", urduName: "جمعہ", azaan: "12:30 PM", jamaat: "01:30 PM" },
 ];
 
 function getPeriod(prayerName: string): "AM" | "PM" {
@@ -352,7 +355,7 @@ export default function PrayerTimings({
             className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
           >
             <h3 className="mb-4 text-base font-bold text-emerald-800">
-              {prayer.name}
+              {prayer.name} <span  className=" text-purple-900 px-2 py-1"> ({prayer.urduName})</span>
             </h3>
 
             <div
@@ -366,7 +369,7 @@ export default function PrayerTimings({
                 <p className="mb-2 text-xs font-semibold tracking-wide text-slate-600">
                   {prayer.name === "Tahajjud"
                     ? "Start Time"
-                    : "Azaan"}
+                    : "Azaan (اذان)"}
                 </p>
 
                 {editable ? (
@@ -397,7 +400,7 @@ export default function PrayerTimings({
                 <p className="mb-2 text-xs font-semibold tracking-wide text-slate-600">
                   {prayer.name === "Tahajjud"
                     ? "End Time"
-                    : "Jamaat"}
+                    : "Jamaat (جماعت)"}
                 </p>
 
                 {editable ? (
